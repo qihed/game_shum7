@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Что? Где? Когда? — золотое поле с прозрачной юлой</title>
+  <style>
+    :root {
+      --green: #d8aa38;
+      --red: #ef2219;
+      --red-dark: #970b08;
+      --gold: #d8aa38;
+      --paper: #fff8e8;
+      --ink: #101010;
+      --font: "Montserrat", "Arial", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(216, 170, 56, .18), transparent 44%),
+        linear-gradient(135deg, #06100c 0%, #010101 100%);
+      font-family: var(--font);
+      color: #fff;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 14px;
+    }
+
+    .stage {
+      position: relative;
+      width: min(98vmin, 1120px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+    }
+
+
+    .stage {
+      isolation: isolate;
+    }
+
+    .table-papers {
+      position: fixed;
+      inset: -6vh -8vw;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .table-papers::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(216,170,56,.10), transparent 52%),
+        linear-gradient(135deg, rgba(22,18,12,.42), rgba(0,0,0,.08));
+      opacity: .9;
+    }
+
+    .desk-paper {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: var(--h);
+      transform: rotate(var(--r));
+      border-radius: 5px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,248,226,.94));
+      border: 1px solid rgba(255,255,255,.82);
+      box-shadow:
+        0 13px 28px rgba(0,0,0,.36),
+        inset 0 0 0 1px rgba(95,64,23,.08);
+      opacity: var(--o, .96);
+      overflow: hidden;
+    }
+
+    .desk-paper::before {
+      content: "";
+      position: absolute;
+      left: 13%;
+      top: 18%;
+      width: 68%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(45,45,45,.20);
+      box-shadow:
+        0 10px 0 rgba(45,45,45,.16),
+        0 20px 0 rgba(45,45,45,.13),
+        0 30px 0 rgba(45,45,45,.12),
+        0 40px 0 rgba(45,45,45,.10);
+    }
+
+    .desk-paper::after {
+      content: "";
+      position: absolute;
+      right: 9%;
+      bottom: 10%;
+      width: 25%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(201,31,40,.42);
+      box-shadow: 0 -9px 0 rgba(216,170,56,.28);
+    }
+
+    .desk-paper--note {
+      background:
+        linear-gradient(135deg, rgba(255,242,171,.96), rgba(255,215,111,.95));
+    }
+
+    .desk-paper--note::before {
+      background: rgba(96,67,0,.18);
+      box-shadow:
+        0 10px 0 rgba(96,67,0,.14),
+        0 20px 0 rgba(96,67,0,.11);
+    }
+
+    .desk-paper--thin {
+      height: calc(var(--h) * .62);
+    }
+
+    .desk-paper--clip::after {
+      right: auto;
+      left: 11%;
+      top: 10%;
+      width: 20%;
+      height: 7px;
+      background: rgba(216,170,56,.48);
+      box-shadow: 0 9px 0 rgba(201,31,40,.27);
+    }
+
+    .desk-paper--fold::after {
+      right: -1px;
+      top: -1px;
+      bottom: auto;
+      width: 24%;
+      height: 24%;
+      background: linear-gradient(135deg, rgba(0,0,0,.10), rgba(255,255,255,.70));
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+      box-shadow: none;
+      border-radius: 0 5px 0 0;
+    }
+
+    .field {
+      position: relative;
+      z-index: 2;
+      width: 92%;
+      height: 92%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #141715 0 14%, #090a0b 14.4% 67%, #020303 67.5% 100%);
+      border: 10px solid #010101;
+      outline: 5px solid var(--green);
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,.05),
+        inset 0 0 95px rgba(216, 170, 56, .11),
+        0 46px 100px rgba(0,0,0,.72);
+      overflow: hidden;
+    }
+
+    .field::before {
+      content: "";
+      position: absolute;
+      inset: 4%;
+      border-radius: 50%;
+      border: 2px solid rgba(216, 170, 56, .55);
+      pointer-events: none;
+    }
+
+    .field::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.10), transparent 26%),
+        radial-gradient(circle at 34% 24%, rgba(255,255,255,.08), transparent 28%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .sector-line {
+      position: absolute;
+      left: calc(50% - 1px);
+      top: 50%;
+      width: 2px;
+      height: 47%;
+      transform-origin: 50% 0%;
+      background: linear-gradient(to bottom, rgba(255, 224, 138, .98), rgba(216, 170, 56, .08));
+      opacity: .82;
+      z-index: 1;
+    }
+
+    .sector-arrow {
+      position: absolute;
+      z-index: 2;
+      width: clamp(44px, 5.4vmin, 70px);
+      height: clamp(16px, 1.9vmin, 24px);
+      transform: translate(-50%, -50%);
+      opacity: .98;
+      filter: drop-shadow(0 0 9px rgba(255,255,255,.36));
+      pointer-events: none;
+    }
+
+    .sector-arrow span {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 50%, #dddddd 100%);
+      clip-path: polygon(0 30%, 68% 30%, 68% 4%, 100% 50%, 68% 96%, 68% 70%, 0 70%);
+      border-radius: 3px;
+      box-shadow:
+        inset 0 3px 4px rgba(255,255,255,.62),
+        inset 0 -3px 4px rgba(0,0,0,.16);
+    }
+
+    .card {
+      position: absolute;
+      z-index: 3;
+      width: clamp(210px, 28vmin, 300px);
+      min-height: clamp(104px, 13vmin, 140px);
+      padding: clamp(14px, 1.8vmin, 20px);
+      border-radius: 14px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,248,232,.98));
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow:
+        0 20px 34px rgba(0,0,0,.48),
+        inset 0 0 0 1px rgba(0,0,0,.05);
+      display: grid;
+      align-content: center;
+      gap: 10px;
+      text-align: center;
+      transition: transform .45s ease, box-shadow .45s ease, outline-color .45s ease, background .45s ease;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      display: block;
+      height: 4px;
+      border-radius: 999px;
+      background: #c91f28;
+    }
+
+    .card__label {
+      color: #c91f28;
+      font-size: clamp(12px, 1.65vmin, 18px);
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .card__name {
+      color: #101010;
+      font-size: clamp(22px, 3.1vmin, 34px);
+      font-weight: 950;
+      line-height: .98;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+
+    .card.is-active {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(216, 170, 56, .26), transparent 48%),
+        linear-gradient(180deg, #ffffff, #fff3d5);
+      outline: 5px solid var(--green);
+      box-shadow:
+        0 0 44px rgba(216, 170, 56, .54),
+        0 24px 42px rgba(0,0,0,.54),
+        inset 0 0 0 1px rgba(0,0,0,.05);
+    }
+
+    .card--top {
+      left: 50%;
+      top: 15.5%;
+      transform: translate(-50%, -50%) rotate(-2deg);
+    }
+
+    .card--top.is-active {
+      transform: translate(-50%, -50%) rotate(-2deg) scale(1.06);
+    }
+
+    .card--right {
+      left: 82.5%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(2deg);
+    }
+
+    .card--right.is-active {
+      transform: translate(-50%, -50%) rotate(2deg) scale(1.06);
+    }
+
+    .card--bottom {
+      left: 50%;
+      top: 84.5%;
+      transform: translate(-50%, -50%) rotate(2deg);
+    }
+
+    .card--bottom.is-active {
+      transform: translate(-50%, -50%) rotate(2deg) scale(1.06);
+    }
+
+    .card--left {
+      left: 17.5%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-2deg);
+    }
+
+    .card--left.is-active {
+      transform: translate(-50%, -50%) rotate(-2deg) scale(1.06);
+    }
+
+    .rotor {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 6;
+      width: min(42vmin, 470px);
+      height: clamp(30px, 4vmin, 46px);
+      transform-origin: 0 50%;
+      transform: rotate(0deg);
+      filter: drop-shadow(0 12px 14px rgba(0,0,0,.45)) drop-shadow(0 0 13px rgba(239,34,25,.55));
+      pointer-events: none;
+    }
+
+    .rotor.is-spinning {
+      transition: transform 4.2s cubic-bezier(.11,.82,.08,1);
+    }
+
+    .rotor__arrow {
+      position: absolute;
+      left: 6%;
+      right: 0;
+      top: 50%;
+      height: 68%;
+      transform: translateY(-50%);
+      background:
+        linear-gradient(180deg, #ff5b4e 0%, var(--red) 46%, var(--red-dark) 100%);
+      clip-path: polygon(0 34%, 85% 34%, 85% 8%, 100% 50%, 85% 92%, 85% 66%, 0 66%);
+      border-radius: 2px;
+      box-shadow:
+        inset 0 3px 5px rgba(255,255,255,.23),
+        inset 0 -5px 8px rgba(0,0,0,.22);
+    }
+
+    .rotor__arrow::after {
+      content: "";
+      position: absolute;
+      right: 21%;
+      top: 24%;
+      width: 36%;
+      height: 15%;
+      border-radius: 999px;
+      background: rgba(255,255,255,.34);
+      transform: rotate(-2deg);
+    }
+
+    .rotor__root {
+      position: absolute;
+      left: -28px;
+      top: 50%;
+      width: clamp(58px, 7vmin, 76px);
+      height: clamp(44px, 5.4vmin, 60px);
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 35% 25%, rgba(255,255,255,.45), transparent 34%),
+        linear-gradient(180deg, #ff3e2f, #a70d0a);
+      box-shadow:
+        inset 0 -8px 12px rgba(0,0,0,.28),
+        0 8px 18px rgba(0,0,0,.42);
+    }
+
+    .toptoy {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 8;
+      width: clamp(190px, 25vmin, 285px);
+      height: clamp(220px, 29vmin, 330px);
+      transform: translate(-50%, -47%);
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .toptoy:disabled {
+      cursor: default;
+    }
+
+    .toptoy.is-working {
+      cursor: wait;
+    }
+
+    .toptoy__shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 6%;
+      width: 54%;
+      height: 11%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(0,0,0,.50);
+      filter: blur(8px);
+    }
+
+    .toptoy__base {
+      position: absolute;
+      left: 50%;
+      top: 67%;
+      width: 40%;
+      height: 21%;
+      transform: translateX(-50%);
+      border-radius: 42% 42% 24% 24%;
+      background:
+        radial-gradient(circle at 35% 18%, rgba(255,255,255,.38), transparent 28%),
+        linear-gradient(180deg, #ff3d32 0%, #d91713 46%, #8d0808 100%);
+      box-shadow:
+        inset 0 6px 10px rgba(255,255,255,.16),
+        inset 0 -12px 14px rgba(0,0,0,.28),
+        0 16px 22px rgba(0,0,0,.44);
+    }
+
+    .toptoy__base::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -14%;
+      width: 72%;
+      height: 28%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #870707;
+      filter: blur(.2px);
+    }
+
+    .toptoy__rim {
+      display: none;
+    }
+
+    .toptoy__dome {
+      position: absolute;
+      left: 50%;
+      top: 49%;
+      width: 86%;
+      height: 49%;
+      transform: translate(-50%, -50%);
+      border-radius: 50% 50% 43% 43% / 58% 58% 32% 32%;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255,255,255,.95), rgba(255,255,255,.28) 22%, transparent 40%),
+        linear-gradient(135deg, rgba(255,255,255,.42) 0%, rgba(255,236,184,.13) 40%, rgba(255,255,255,.08) 100%);
+      border: 3px solid rgba(255,255,255,.58);
+      box-shadow:
+        inset 0 0 24px rgba(255,255,255,.36),
+        inset 0 -15px 18px rgba(205,135,0,.10),
+        0 14px 24px rgba(0,0,0,.32);
+      overflow: hidden;
+      transition: filter .18s ease, transform .18s ease;
+    }
+
+    .toptoy__dome::before {
+      display: none;
+    }
+
+    .toptoy__dome::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(124deg, rgba(255,255,255,.50) 0 17%, transparent 36%),
+        radial-gradient(circle at 28% 17%, rgba(255,255,255,.64), transparent 23%),
+        linear-gradient(90deg, transparent 0 46%, rgba(255,255,255,.18) 47% 49%, transparent 50% 100%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .toptoy__empty {
+      display: none;
+    }
+
+    .toptoy__collar {
+      position: absolute;
+      left: 50%;
+      top: 27%;
+      width: 32%;
+      height: 20%;
+      transform: translateX(-50%);
+      border-radius: 20% 20% 42% 42%;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 4px, rgba(67,65,70,.32) 4px 8px),
+        linear-gradient(90deg, #7c7779, #f4efe6 36%, #827c79 70%, #fff6df);
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,.20),
+        0 10px 16px rgba(0,0,0,.30);
+    }
+
+    .toptoy__neck {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      width: 29%;
+      height: 9%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background:
+        linear-gradient(180deg, #fff5b4 0%, #d6a42e 45%, #88620e 100%);
+      box-shadow: 0 8px 10px rgba(0,0,0,.25);
+    }
+
+    .toptoy__pin {
+      position: absolute;
+      left: 50%;
+      top: 3%;
+      width: 22%;
+      height: 24%;
+      transform: translateX(-50%);
+      border-radius: 20% 20% 36% 36%;
+      background:
+        radial-gradient(circle at 35% 15%, rgba(255,255,255,.42), transparent 23%),
+        linear-gradient(90deg, #b80d0b, #ff382c 50%, #9a0908 100%);
+      box-shadow:
+        inset 0 -9px 12px rgba(0,0,0,.26),
+        0 9px 14px rgba(0,0,0,.33);
+      transition: transform .18s ease;
+    }
+
+    .toptoy:hover .toptoy__dome {
+      filter: brightness(1.08) saturate(1.06);
+      transform: translate(-50%, -50%) scale(1.02);
+    }
+
+    .toptoy:active .toptoy__pin {
+      transform: translateX(-50%) translateY(9px);
+    }
+
+    .toptoy.is-working .toptoy__dome,
+    .toptoy.is-working .toptoy__rim,
+    .toptoy.is-working .toptoy__base {
+      animation: topToyTremble .16s linear infinite alternate;
+    }
+
+    @keyframes topToyTremble {
+      from { margin-left: -2px; }
+      to { margin-left: 2px; }
+    }
+
+    .status {
+      display: none;
+    }
+
+    .question-pop {
+      position: fixed;
+      z-index: 30;
+      left: 50%;
+      top: 50%;
+      width: min(760px, 82vw);
+      min-height: 360px;
+      padding: clamp(26px, 3.2vw, 46px);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(216, 170, 56, .22), transparent 36%),
+        linear-gradient(180deg, #ffffff 0%, #fff4d8 100%);
+      color: #111;
+      box-shadow:
+        0 0 0 6px rgba(216, 170, 56, .22),
+        0 38px 100px rgba(0,0,0,.68),
+        inset 0 0 0 1px rgba(0,0,0,.06);
+      transform: translate(-50%, -50%) scale(.35);
+      opacity: 0;
+      pointer-events: none;
+      display: grid;
+      align-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .question-pop.is-visible {
+      animation: cardZoomIn .72s cubic-bezier(.18,.92,.18,1) forwards;
+      pointer-events: auto;
+    }
+
+    .question-pop::before,
+    .question-pop::after {
+      content: "";
+      display: block;
+      height: 5px;
+      border-radius: 999px;
+      background: #c91f28;
+    }
+
+    .question-pop__label {
+      color: #c91f28;
+      font-size: clamp(14px, 1.6vw, 22px);
+      font-weight: 950;
+      letter-spacing: .14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .question-pop__name {
+      margin: 0;
+      color: #111;
+      font-size: clamp(34px, 4.2vw, 62px);
+      font-weight: 950;
+      line-height: .92;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .question-pop__role {
+      margin: 0 auto;
+      max-width: 660px;
+      color: rgba(0,0,0,.58);
+      font-size: clamp(14px, 1.2vw, 18px);
+      font-weight: 750;
+      line-height: 1.25;
+    }
+
+    .question-pop__question {
+      margin: 4px auto 0;
+      max-width: 760px;
+      padding: clamp(18px, 2vw, 26px);
+      border-radius: 18px;
+      background: rgba(255, 51, 38, .08);
+      border-left: 7px solid var(--red);
+      color: #111;
+      text-align: left;
+    }
+
+    .question-pop__theme {
+      margin: 0 0 14px;
+      color: #111;
+      font-size: clamp(19px, 1.75vw, 28px);
+      font-weight: 950;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .question-pop__list {
+      margin: 0;
+      padding-left: 1.15em;
+      display: grid;
+      gap: 9px;
+      color: #111;
+      font-size: clamp(16px, 1.35vw, 23px);
+      font-weight: 780;
+      line-height: 1.18;
+      letter-spacing: -.02em;
+    }
+
+    .question-pop__age {
+      display: block;
+      margin-top: 3px;
+    }
+
+    .start-btn {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 45;
+      padding: 9px 16px 10px;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #fff0c9);
+      color: #111;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 28px rgba(0,0,0,.34), 0 0 18px rgba(216, 170, 56, .28);
+      cursor: pointer;
+    }
+
+    .start-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 15px 32px rgba(0,0,0,.38), 0 0 24px rgba(216, 170, 56, .36);
+    }
+
+    .start-btn:disabled {
+      opacity: .52;
+      cursor: default;
+      transform: none;
+    }
+
+    .question-pop__hint {
+      margin: 0;
+      color: rgba(0,0,0,.48);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+    }
+
+    @keyframes cardZoomIn {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.35) rotate(-5deg);
+      }
+      55% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.05) rotate(1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 8px;
+      }
+
+      .stage {
+        width: 98vmin;
+      }
+
+      .field {
+        width: 95%;
+        height: 95%;
+        border-width: 5px;
+        outline-width: 3px;
+      }
+
+      .card {
+        width: 154px;
+        min-height: 76px;
+        padding: 10px;
+        gap: 6px;
+      }
+
+      .card__label {
+        font-size: 9px;
+        letter-spacing: .08em;
+      }
+
+      .card__name {
+        font-size: 16px;
+      }
+
+      .card--right {
+        left: 79%;
+      }
+
+      .card--left {
+        left: 21%;
+      }
+
+      .rotor {
+        width: 39vmin;
+        height: 30px;
+      }
+
+      .toptoy {
+        width: 170px;
+        height: 200px;
+      }
+
+      .status {
+        display: none;
+      }
+
+      .question-pop {
+        width: 90vw;
+        min-height: 320px;
+        padding: 22px;
+      }
+
+      .question-pop__name {
+        font-size: 32px;
+      }
+
+      .question-pop__theme {
+        font-size: 20px;
+      }
+
+      .question-pop__list {
+        font-size: 16px;
+      }
+
+      .start-btn {
+        left: 14px;
+        bottom: 14px;
+        padding: 8px 13px 9px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="stage">
+    <div class="table-papers" aria-hidden="true">
+      <div class="desk-paper" style="--x: 2%; --y: 1%; --w: 112px; --h: 86px; --r: -17deg; --o: .98;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 13%; --y: -1%; --w: 124px; --h: 78px; --r: 8deg; --o: .92;"></div>
+      <div class="desk-paper" style="--x: 27%; --y: 0%; --w: 108px; --h: 82px; --r: -6deg; --o: .96;"></div>
+      <div class="desk-paper" style="--x: 41%; --y: -2%; --w: 132px; --h: 88px; --r: 12deg; --o: .95;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 58%; --y: 0%; --w: 114px; --h: 80px; --r: -10deg; --o: .94;"></div>
+      <div class="desk-paper" style="--x: 74%; --y: -1%; --w: 128px; --h: 84px; --r: 14deg; --o: .96;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 88%; --y: 2%; --w: 110px; --h: 78px; --r: -12deg; --o: .93;"></div>
+      <div class="desk-paper" style="--x: -2%; --y: 14%; --w: 126px; --h: 88px; --r: 11deg; --o: .94;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 2%; --y: 30%; --w: 118px; --h: 80px; --r: -9deg; --o: .96;"></div>
+      <div class="desk-paper" style="--x: -3%; --y: 47%; --w: 132px; --h: 88px; --r: 15deg; --o: .94;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 1%; --y: 63%; --w: 108px; --h: 76px; --r: -16deg; --o: .92;"></div>
+      <div class="desk-paper" style="--x: -1%; --y: 79%; --w: 132px; --h: 86px; --r: 7deg; --o: .96;"></div>
+      <div class="desk-paper" style="--x: 9%; --y: 91%; --w: 118px; --h: 76px; --r: -12deg; --o: .94;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 24%; --y: 91%; --w: 132px; --h: 82px; --r: 9deg; --o: .94;"></div>
+      <div class="desk-paper" style="--x: 39%; --y: 93%; --w: 110px; --h: 80px; --r: -7deg; --o: .92;"></div>
+      <div class="desk-paper" style="--x: 54%; --y: 91%; --w: 126px; --h: 86px; --r: 13deg; --o: .96;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 70%; --y: 92%; --w: 116px; --h: 78px; --r: -15deg; --o: .95;"></div>
+      <div class="desk-paper" style="--x: 84%; --y: 89%; --w: 134px; --h: 86px; --r: 8deg; --o: .96;"></div>
+      <div class="desk-paper" style="--x: 93%; --y: 13%; --w: 124px; --h: 88px; --r: -10deg; --o: .95;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 91%; --y: 29%; --w: 112px; --h: 78px; --r: 16deg; --o: .94;"></div>
+      <div class="desk-paper" style="--x: 94%; --y: 45%; --w: 134px; --h: 88px; --r: -14deg; --o: .93;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 91%; --y: 62%; --w: 118px; --h: 80px; --r: 10deg; --o: .96;"></div>
+      <div class="desk-paper" style="--x: 94%; --y: 78%; --w: 128px; --h: 86px; --r: -8deg; --o: .95;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 10%; --y: 7%; --w: 96px; --h: 68px; --r: 24deg; --o: .88;"></div>
+      <div class="desk-paper" style="--x: 22%; --y: 6%; --w: 92px; --h: 64px; --r: -23deg; --o: .87;"></div>
+      <div class="desk-paper" style="--x: 68%; --y: 7%; --w: 94px; --h: 66px; --r: 22deg; --o: .89;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 81%; --y: 8%; --w: 90px; --h: 64px; --r: -24deg; --o: .88;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 8%; --y: 83%; --w: 96px; --h: 66px; --r: 20deg; --o: .88;"></div>
+      <div class="desk-paper" style="--x: 20%; --y: 86%; --w: 94px; --h: 64px; --r: -18deg; --o: .88;"></div>
+      <div class="desk-paper" style="--x: 67%; --y: 85%; --w: 96px; --h: 68px; --r: 18deg; --o: .87;"></div>
+      <div class="desk-paper" style="--x: 80%; --y: 84%; --w: 92px; --h: 64px; --r: -22deg; --o: .88;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 7%; --y: 22%; --w: 82px; --h: 58px; --r: 33deg; --o: .82;"></div>
+      <div class="desk-paper" style="--x: 7%; --y: 58%; --w: 86px; --h: 60px; --r: -30deg; --o: .84;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 85%; --y: 22%; --w: 84px; --h: 58px; --r: -33deg; --o: .84;"></div>
+      <div class="desk-paper" style="--x: 86%; --y: 58%; --w: 86px; --h: 60px; --r: 31deg; --o: .84;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 35%; --y: 96%; --w: 92px; --h: 60px; --r: 21deg; --o: .86;"></div>
+      <div class="desk-paper" style="--x: 51%; --y: 96%; --w: 94px; --h: 62px; --r: -19deg; --o: .86;"></div>
+
+      <div class="desk-paper desk-paper--fold" style="--x: 3%; --y: 6%; --w: 154px; --h: 104px; --r: 18deg; --o: .94;"></div>
+      <div class="desk-paper desk-paper--clip" style="--x: 14%; --y: 9%; --w: 138px; --h: 94px; --r: -21deg; --o: .91;"></div>
+      <div class="desk-paper" style="--x: 26%; --y: 5%; --w: 146px; --h: 96px; --r: 15deg; --o: .90;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 36%; --y: 7%; --w: 120px; --h: 88px; --r: -18deg; --o: .88;"></div>
+      <div class="desk-paper desk-paper--fold" style="--x: 50%; --y: 5%; --w: 150px; --h: 98px; --r: 20deg; --o: .90;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 62%; --y: 8%; --w: 142px; --h: 84px; --r: -16deg; --o: .89;"></div>
+      <div class="desk-paper desk-paper--clip" style="--x: 74%; --y: 6%; --w: 150px; --h: 100px; --r: 19deg; --o: .91;"></div>
+      <div class="desk-paper" style="--x: 86%; --y: 8%; --w: 158px; --h: 104px; --r: -20deg; --o: .93;"></div>
+
+      <div class="desk-paper desk-paper--note" style="--x: 0%; --y: 22%; --w: 152px; --h: 100px; --r: -13deg; --o: .93;"></div>
+      <div class="desk-paper desk-paper--fold" style="--x: 10%; --y: 24%; --w: 132px; --h: 96px; --r: 25deg; --o: .88;"></div>
+      <div class="desk-paper" style="--x: 88%; --y: 23%; --w: 150px; --h: 102px; --r: 14deg; --o: .92;"></div>
+      <div class="desk-paper desk-paper--clip" style="--x: 97%; --y: 24%; --w: 142px; --h: 98px; --r: -18deg; --o: .90;"></div>
+
+      <div class="desk-paper desk-paper--clip" style="--x: -2%; --y: 40%; --w: 160px; --h: 106px; --r: 19deg; --o: .94;"></div>
+      <div class="desk-paper" style="--x: 8%; --y: 43%; --w: 140px; --h: 96px; --r: -24deg; --o: .88;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 91%; --y: 41%; --w: 144px; --h: 100px; --r: 22deg; --o: .91;"></div>
+      <div class="desk-paper desk-paper--fold" style="--x: 101%; --y: 42%; --w: 156px; --h: 104px; --r: -15deg; --o: .93;"></div>
+
+      <div class="desk-paper desk-paper--fold" style="--x: 1%; --y: 59%; --w: 148px; --h: 102px; --r: -18deg; --o: .92;"></div>
+      <div class="desk-paper desk-paper--thin" style="--x: 12%; --y: 62%; --w: 128px; --h: 88px; --r: 19deg; --o: .86;"></div>
+      <div class="desk-paper" style="--x: 87%; --y: 60%; --w: 152px; --h: 102px; --r: -20deg; --o: .91;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 98%; --y: 61%; --w: 140px; --h: 98px; --r: 17deg; --o: .90;"></div>
+
+      <div class="desk-paper" style="--x: 2%; --y: 76%; --w: 158px; --h: 104px; --r: 14deg; --o: .94;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 15%; --y: 78%; --w: 136px; --h: 94px; --r: -22deg; --o: .89;"></div>
+      <div class="desk-paper desk-paper--clip" style="--x: 84%; --y: 76%; --w: 154px; --h: 104px; --r: -13deg; --o: .92;"></div>
+      <div class="desk-paper desk-paper--fold" style="--x: 96%; --y: 77%; --w: 150px; --h: 102px; --r: 21deg; --o: .91;"></div>
+
+      <div class="desk-paper desk-paper--fold" style="--x: 6%; --y: 91%; --w: 152px; --h: 96px; --r: -17deg; --o: .92;"></div>
+      <div class="desk-paper" style="--x: 20%; --y: 94%; --w: 140px; --h: 92px; --r: 13deg; --o: .88;"></div>
+      <div class="desk-paper desk-paper--clip" style="--x: 33%; --y: 93%; --w: 142px; --h: 94px; --r: -14deg; --o: .89;"></div>
+      <div class="desk-paper desk-paper--note" style="--x: 47%; --y: 94%; --w: 138px; --h: 92px; --r: 16deg; --o: .88;"></div>
+      <div class="desk-paper" style="--x: 61%; --y: 93%; --w: 144px; --h: 96px; --r: -18deg; --o: .89;"></div>
+      <div class="desk-paper desk-paper--fold" style="--x: 75%; --y: 92%; --w: 154px; --h: 98px; --r: 15deg; --o: .92;"></div>
+      <div class="desk-paper desk-paper--clip" style="--x: 89%; --y: 91%; --w: 158px; --h: 102px; --r: -16deg; --o: .93;"></div>
+    </div>
+
+    <section class="field" aria-label="Черное круглое поле с карточками вопросов">
+      <div class="sector-line" style="transform: rotate(0deg)"></div>
+      <div class="sector-line" style="transform: rotate(30deg)"></div>
+      <div class="sector-line" style="transform: rotate(60deg)"></div>
+      <div class="sector-line" style="transform: rotate(90deg)"></div>
+      <div class="sector-line" style="transform: rotate(120deg)"></div>
+      <div class="sector-line" style="transform: rotate(150deg)"></div>
+      <div class="sector-line" style="transform: rotate(180deg)"></div>
+      <div class="sector-line" style="transform: rotate(210deg)"></div>
+      <div class="sector-line" style="transform: rotate(240deg)"></div>
+      <div class="sector-line" style="transform: rotate(270deg)"></div>
+      <div class="sector-line" style="transform: rotate(300deg)"></div>
+      <div class="sector-line" style="transform: rotate(330deg)"></div>
+
+      <div class="sector-arrow" style="left: 63.7%; top: 36.3%; transform: translate(-50%, -50%) rotate(45deg);"><span></span></div>
+      <div class="sector-arrow" style="left: 63.7%; top: 63.7%; transform: translate(-50%, -50%) rotate(135deg);"><span></span></div>
+      <div class="sector-arrow" style="left: 36.3%; top: 63.7%; transform: translate(-50%, -50%) rotate(225deg);"><span></span></div>
+      <div class="sector-arrow" style="left: 36.3%; top: 36.3%; transform: translate(-50%, -50%) rotate(315deg);"><span></span></div>
+
+      <article class="card card--top" data-card="0">
+        <div class="card__label">карточка вопроса</div>
+        <div class="card__name">Елена<br>Березина</div>
+      </article>
+
+      <article class="card card--right" data-card="1">
+        <div class="card__label">карточка вопроса</div>
+        <div class="card__name">Елена<br>Мулланурова</div>
+      </article>
+
+      <article class="card card--bottom" data-card="2">
+        <div class="card__label">карточка вопроса</div>
+        <div class="card__name">Мария<br>Зелеранская</div>
+      </article>
+
+      <article class="card card--left" data-card="3">
+        <div class="card__label">карточка вопроса</div>
+        <div class="card__name">Сергей<br>Косенчук</div>
+      </article>
+
+      <div class="rotor" id="rotor" aria-hidden="true">
+        <div class="rotor__arrow"></div>
+        <div class="rotor__root"></div>
+      </div>
+
+      <button class="toptoy" id="toy" type="button" aria-label="Крутить волчок" disabled>
+        <div class="toptoy__shadow"></div>
+        <div class="toptoy__base"></div>
+        <div class="toptoy__rim"></div>
+        <div class="toptoy__dome">
+          <div class="toptoy__empty"></div>
+        </div>
+        <div class="toptoy__collar"></div>
+        <div class="toptoy__neck"></div>
+        <div class="toptoy__pin"></div>
+      </button>
+    </section>
+
+    <div class="status" id="status">Нажми на волчок, чтобы выбрать карточку</div>
+  </main>
+
+  <button class="start-btn" id="startBtn" type="button">Пуск</button>
+
+  <article class="question-pop" id="questionPop" aria-live="polite">
+    <div class="question-pop__label">карточка вопроса</div>
+    <h1 class="question-pop__name" id="popName"></h1>
+    <p class="question-pop__role" id="popRole"></p>
+    <div class="question-pop__question" id="popQuestion"></div>
+    <p class="question-pop__hint">нажми на карточку, чтобы закрыть</p>
+  </article>
+
+  <script>
+    const rotor = document.getElementById("rotor");
+    const toy = document.getElementById("toy");
+    const startBtn = document.getElementById("startBtn");
+    const status = document.getElementById("status");
+    const questionPop = document.getElementById("questionPop");
+    const popName = document.getElementById("popName");
+    const popRole = document.getElementById("popRole");
+    const popQuestion = document.getElementById("popQuestion");
+    const cards = Array.from(document.querySelectorAll(".card"));
+
+    const speakers = [
+      {
+        name: "Елена Березина",
+        role: "первый заместитель главного редактора \"Российской газеты\"",
+        theme: "Как крупное традиционное СМИ адаптируется к цифровой среде:",
+        questions: [
+          "Где проходит граница между скоростью публикации и проверкой фактов?",
+          "Как традиционные СМИ и новые медиа могут дополнять друг друга в вопросах безопасности?",
+          "Будущее печатных и цифровых СМИ: конвергенция форматов?"
+        ]
+      },
+      {
+        name: "Елена Мулланурова",
+        role: "бренд-директор, руководитель дирекции по развитию бренда и мультимедиа-проектам ИД «Аргументы и факты»",
+        theme: "Как удерживать доверие массовой аудитории:",
+        questions: [
+          "Кто сегодня несет главную ответственность за достоверность информации?",
+          "Какую роль играет журналист в защите аудитории от фейков, манипуляций и цифровых рисков?",
+          "Этика журналистики в эпоху соцсетей и мессенджеров?"
+        ]
+      },
+      {
+        name: "Мария Зелеранская",
+        role: "руководитель службы выпуска дирекции информационного вещания на английском языке RT",
+        theme: "Безопасность информации в международном контексте и работа с разными аудиториями:",
+        questions: [
+          "Фейк-ньюс и цифровая гигиена: как отличить правду от вымысла?",
+          "Международная журналистика в условиях геополитических вызовов?",
+          "Как меняется понятие медиабезопасности в эпоху соцсетей, мессенджеров и ИИ?"
+        ]
+      },
+      {
+        name: "Сергей Косенчук",
+        role: "Генеральный директор МЕДИАЛАБ КРЕАТИВ ГРУПП и экосистемы \"Лаборатория медиа\"",
+        theme: "Новые модели медиаграмотности и просвещения молодых журналистов:",
+        questions: [
+          "ИИ в журналистике: инструмент или угроза креативу?",
+          "Новые форматы контента для молодой аудитории (18–35 лет)?",
+          "Карьерный рост в медиа: пути для молодых журналистов?"
+        ]
+      }
+    ];
+
+    const targetAngles = [270, 0, 90, 180];
+
+    let rotation = 0;
+    let isSpinning = false;
+    let roundStarted = false;
+    let roundFinished = false;
+    let availableCards = [];
+    let lastSelectedIndex = null;
+
+    const glueWords = [
+      "а", "без", "в", "во", "да", "для", "до", "за", "и", "из", "или", "к", "ко", "либо",
+      "между", "на", "над", "но", "о", "об", "от", "по", "под", "при", "про", "с", "со",
+      "у", "через", "что", "чтобы"
+    ];
+
+    const glueRegex = new RegExp(`(^|[\\s\\u00A0(«„“"—-])(${glueWords.join("|")})\\s+`, "giu");
+
+    function normalize(angle) {
+      return ((angle % 360) + 360) % 360;
+    }
+
+    function startRound() {
+      if (roundStarted || roundFinished || isSpinning) return;
+
+      hideQuestion();
+      cards.forEach((card) => card.classList.remove("is-active"));
+      availableCards = [0, 1, 2, 3];
+      lastSelectedIndex = null;
+      roundStarted = true;
+      startBtn.disabled = true;
+      toy.disabled = false;
+      status.textContent = "Раунд запущен";
+    }
+
+    function isNeighbourOnCircle(firstIndex, secondIndex) {
+      const difference = Math.abs(firstIndex - secondIndex);
+      return difference === 1 || difference === 3;
+    }
+
+    function pickCard() {
+      let pool = [...availableCards];
+
+      if (lastSelectedIndex !== null && availableCards.length > 1) {
+        const nonNeighbourCards = availableCards.filter((cardIndex) => !isNeighbourOnCircle(lastSelectedIndex, cardIndex));
+
+        if (nonNeighbourCards.length > 0) {
+          pool = nonNeighbourCards;
+        }
+      }
+
+      const selectedIndex = pool[Math.floor(Math.random() * pool.length)];
+      availableCards = availableCards.filter((cardIndex) => cardIndex !== selectedIndex);
+      lastSelectedIndex = selectedIndex;
+
+      return selectedIndex;
+    }
+
+    function keepPrepositionsWithNextWord(text) {
+      let result = String(text);
+
+      for (let i = 0; i < 3; i++) {
+        result = result.replace(glueRegex, `$1$2\u00A0`);
+      }
+
+      return result;
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatQuestionText(text) {
+      return keepPrepositionsWithNextWord(escapeHtml(text))
+        .replace(/\s*\((18[–-]35 лет)\)([?!.,:]*)/g, `<br><span class="question-pop__age">($1)$2</span>`);
+    }
+
+    function makeQuestionList(questions) {
+      return questions
+        .map((question) => `<li>${formatQuestionText(question)}</li>`)
+        .join("");
+    }
+
+    function showQuestion(index) {
+      const speaker = speakers[index];
+
+      popName.textContent = speaker.name;
+      popRole.textContent = keepPrepositionsWithNextWord(speaker.role);
+      popQuestion.innerHTML = `
+        <p class="question-pop__theme">${formatQuestionText(speaker.theme)}</p>
+        <ol class="question-pop__list">${makeQuestionList(speaker.questions)}</ol>
+      `;
+
+      questionPop.classList.remove("is-visible");
+      void questionPop.offsetWidth;
+      questionPop.classList.add("is-visible");
+    }
+
+    function hideQuestion() {
+      questionPop.classList.remove("is-visible");
+    }
+
+    function finishRoundIfNeeded() {
+      if (availableCards.length > 0) {
+        toy.disabled = false;
+        return;
+      }
+
+      roundStarted = false;
+      roundFinished = true;
+      toy.disabled = true;
+      status.textContent = "Все 4 карточки уже выпали";
+    }
+
+    function spin() {
+      if (!roundStarted || roundFinished || isSpinning || availableCards.length === 0) return;
+
+      hideQuestion();
+
+      isSpinning = true;
+      toy.disabled = true;
+      toy.classList.add("is-working");
+      rotor.classList.add("is-spinning");
+      cards.forEach((card) => card.classList.remove("is-active"));
+
+      status.textContent = "Волчок крутится...";
+
+      const selectedIndex = pickCard();
+      const desiredAngle = targetAngles[selectedIndex];
+
+      const currentAngle = normalize(rotation);
+      const delta = normalize(desiredAngle - currentAngle);
+      const fullTurns = 5 + Math.floor(Math.random() * 3);
+
+      rotation += fullTurns * 360 + delta;
+      rotor.style.transform = `rotate(${rotation}deg)`;
+
+      window.setTimeout(() => {
+        cards[selectedIndex].classList.add("is-active");
+        status.textContent = `Стрелка выбрала: ${speakers[selectedIndex].name}`;
+        toy.classList.remove("is-working");
+        isSpinning = false;
+
+        window.setTimeout(() => {
+          showQuestion(selectedIndex);
+          finishRoundIfNeeded();
+        }, 380);
+      }, 4300);
+    }
+
+    startBtn.addEventListener("click", startRound);
+    toy.addEventListener("click", spin);
+    questionPop.addEventListener("click", hideQuestion);
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        hideQuestion();
+        return;
+      }
+
+      if (event.code === "Space" || event.key === "Enter") {
+        if (document.activeElement === startBtn && !startBtn.disabled) return;
+        event.preventDefault();
+        spin();
+      }
+    });
+  </script>
+</body>
+</html>
