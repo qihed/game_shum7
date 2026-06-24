@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Что? Где? Когда? — золотое поле с прозрачной юлой</title>
+  <title>Что? Где? Когда? — 5 карточек, стрелки в секторах</title>
   <style>
     :root {
       --green: #d8aa38;
@@ -40,123 +40,17 @@
 
     .stage {
       position: relative;
+      z-index: 2;
       width: min(98vmin, 1120px);
       aspect-ratio: 1;
       display: grid;
       place-items: center;
     }
 
-
-    .stage {
-      isolation: isolate;
-    }
-
-    .table-papers {
-      position: fixed;
-      inset: -6vh -8vw;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .table-papers::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(216,170,56,.10), transparent 52%),
-        linear-gradient(135deg, rgba(22,18,12,.42), rgba(0,0,0,.08));
-      opacity: .9;
-    }
-
-    .desk-paper {
-      position: absolute;
-      left: var(--x);
-      top: var(--y);
-      width: var(--w);
-      height: var(--h);
-      transform: rotate(var(--r));
-      border-radius: 5px;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,248,226,.94));
-      border: 1px solid rgba(255,255,255,.82);
-      box-shadow:
-        0 13px 28px rgba(0,0,0,.36),
-        inset 0 0 0 1px rgba(95,64,23,.08);
-      opacity: var(--o, .96);
-      overflow: hidden;
-    }
-
-    .desk-paper::before {
-      content: "";
-      position: absolute;
-      left: 13%;
-      top: 18%;
-      width: 68%;
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(45,45,45,.20);
-      box-shadow:
-        0 10px 0 rgba(45,45,45,.16),
-        0 20px 0 rgba(45,45,45,.13),
-        0 30px 0 rgba(45,45,45,.12),
-        0 40px 0 rgba(45,45,45,.10);
-    }
-
-    .desk-paper::after {
-      content: "";
-      position: absolute;
-      right: 9%;
-      bottom: 10%;
-      width: 25%;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(201,31,40,.42);
-      box-shadow: 0 -9px 0 rgba(216,170,56,.28);
-    }
-
-    .desk-paper--note {
-      background:
-        linear-gradient(135deg, rgba(255,242,171,.96), rgba(255,215,111,.95));
-    }
-
-    .desk-paper--note::before {
-      background: rgba(96,67,0,.18);
-      box-shadow:
-        0 10px 0 rgba(96,67,0,.14),
-        0 20px 0 rgba(96,67,0,.11);
-    }
-
-    .desk-paper--thin {
-      height: calc(var(--h) * .62);
-    }
-
-    .desk-paper--clip::after {
-      right: auto;
-      left: 11%;
-      top: 10%;
-      width: 20%;
-      height: 7px;
-      background: rgba(216,170,56,.48);
-      box-shadow: 0 9px 0 rgba(201,31,40,.27);
-    }
-
-    .desk-paper--fold::after {
-      right: -1px;
-      top: -1px;
-      bottom: auto;
-      width: 24%;
-      height: 24%;
-      background: linear-gradient(135deg, rgba(0,0,0,.10), rgba(255,255,255,.70));
-      clip-path: polygon(100% 0, 0 0, 100% 100%);
-      box-shadow: none;
-      border-radius: 0 5px 0 0;
-    }
-
     .field {
       position: relative;
-      z-index: 2;
-      width: 92%;
-      height: 92%;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       background:
         radial-gradient(circle at 50% 50%, #141715 0 14%, #090a0b 14.4% 67%, #020303 67.5% 100%);
@@ -176,6 +70,7 @@
       border-radius: 50%;
       border: 2px solid rgba(216, 170, 56, .55);
       pointer-events: none;
+      z-index: 0;
     }
 
     .field::after {
@@ -188,6 +83,7 @@
         radial-gradient(circle at 34% 24%, rgba(255,255,255,.08), transparent 28%);
       mix-blend-mode: screen;
       pointer-events: none;
+      z-index: 0;
     }
 
     .sector-line {
@@ -204,24 +100,28 @@
 
     .sector-arrow {
       position: absolute;
-      z-index: 2;
-      width: clamp(44px, 5.4vmin, 70px);
-      height: clamp(16px, 1.9vmin, 24px);
+      z-index: 4;
+      width: clamp(58px, 6.4vmin, 86px);
+      height: clamp(21px, 2.35vmin, 32px);
       transform: translate(-50%, -50%);
-      opacity: .98;
-      filter: drop-shadow(0 0 9px rgba(255,255,255,.36));
+      opacity: 1;
+      filter:
+        drop-shadow(0 0 2px rgba(0,0,0,.92))
+        drop-shadow(0 0 12px rgba(255,255,255,.75))
+        drop-shadow(0 6px 8px rgba(0,0,0,.36));
       pointer-events: none;
     }
 
     .sector-arrow span {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 50%, #dddddd 100%);
-      clip-path: polygon(0 30%, 68% 30%, 68% 4%, 100% 50%, 68% 96%, 68% 70%, 0 70%);
-      border-radius: 3px;
+      background: linear-gradient(180deg, #ffffff 0%, #ffffff 48%, #e9e9e9 100%);
+      clip-path: polygon(0 28%, 66% 28%, 66% 0, 100% 50%, 66% 100%, 66% 72%, 0 72%);
+      border-radius: 4px;
       box-shadow:
-        inset 0 3px 4px rgba(255,255,255,.62),
-        inset 0 -3px 4px rgba(0,0,0,.16);
+        inset 0 3px 4px rgba(255,255,255,.78),
+        inset 0 -3px 4px rgba(0,0,0,.18),
+        0 0 0 2px rgba(0,0,0,.30);
     }
 
     .card {
@@ -294,33 +194,43 @@
       transform: translate(-50%, -50%) rotate(-2deg) scale(1.06);
     }
 
-    .card--right {
-      left: 82.5%;
-      top: 50%;
+    .card--upper-right {
+      left: 78.5%;
+      top: 37%;
       transform: translate(-50%, -50%) rotate(2deg);
     }
 
-    .card--right.is-active {
+    .card--upper-right.is-active {
       transform: translate(-50%, -50%) rotate(2deg) scale(1.06);
     }
 
-    .card--bottom {
-      left: 50%;
-      top: 84.5%;
-      transform: translate(-50%, -50%) rotate(2deg);
-    }
-
-    .card--bottom.is-active {
-      transform: translate(-50%, -50%) rotate(2deg) scale(1.06);
-    }
-
-    .card--left {
-      left: 17.5%;
-      top: 50%;
+    .card--lower-right {
+      left: 70%;
+      top: 76%;
       transform: translate(-50%, -50%) rotate(-2deg);
     }
 
-    .card--left.is-active {
+    .card--lower-right.is-active {
+      transform: translate(-50%, -50%) rotate(-2deg) scale(1.06);
+    }
+
+    .card--lower-left {
+      left: 30%;
+      top: 76%;
+      transform: translate(-50%, -50%) rotate(2deg);
+    }
+
+    .card--lower-left.is-active {
+      transform: translate(-50%, -50%) rotate(2deg) scale(1.06);
+    }
+
+    .card--upper-left {
+      left: 21.5%;
+      top: 37%;
+      transform: translate(-50%, -50%) rotate(-2deg);
+    }
+
+    .card--upper-left.is-active {
       transform: translate(-50%, -50%) rotate(-2deg) scale(1.06);
     }
 
@@ -665,11 +575,6 @@
       letter-spacing: -.02em;
     }
 
-    .question-pop__age {
-      display: block;
-      margin-top: 3px;
-    }
-
     .start-btn {
       position: fixed;
       left: 22px;
@@ -725,6 +630,114 @@
       }
     }
 
+
+
+    .stage {
+      overflow: visible;
+    }
+
+    .desk-paper {
+      position: absolute;
+      z-index: 0;
+      width: clamp(110px, 14vmin, 170px);
+      height: clamp(140px, 18vmin, 220px);
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,247,226,.96));
+      border: 1px solid rgba(80, 56, 22, .18);
+      box-shadow:
+        0 18px 34px rgba(0,0,0,.28),
+        0 4px 10px rgba(0,0,0,.12),
+        inset 0 0 0 1px rgba(255,255,255,.52);
+      opacity: .96;
+      pointer-events: none;
+    }
+
+    .desk-paper::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 17%;
+      height: 56%;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(0,0,0,.16) 0 2px,
+          transparent 2px 16px
+        );
+      opacity: .42;
+    }
+
+    .desk-paper::after {
+      display: none;
+    }
+
+
+
+    .paper-field {
+      position: fixed;
+      inset: -5vh -4vw;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .paper-field .desk-paper {
+      width: clamp(92px, 8.5vw, 168px);
+      height: clamp(118px, 11vw, 216px);
+      opacity: .9;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,.22));
+    }
+
+    .paper-field .desk-paper:nth-child(3n) {
+      width: clamp(104px, 10vw, 190px);
+      height: clamp(132px, 12.4vw, 236px);
+    }
+
+    .paper-field .desk-paper:nth-child(4n) {
+      width: clamp(78px, 7.2vw, 146px);
+      height: clamp(108px, 10vw, 198px);
+    }
+
+    .paper-field__paper--1 { left: 2vw; top: 4vh; transform: rotate(-15deg); }
+    .paper-field__paper--2 { left: 12vw; top: 9vh; transform: rotate(9deg); }
+    .paper-field__paper--3 { left: 1vw; top: 27vh; transform: rotate(13deg); }
+    .paper-field__paper--4 { left: 15vw; top: 31vh; transform: rotate(-8deg); }
+    .paper-field__paper--5 { left: 4vw; top: 52vh; transform: rotate(-12deg); }
+    .paper-field__paper--6 { left: 18vw; top: 61vh; transform: rotate(14deg); }
+    .paper-field__paper--7 { left: 2vw; top: 76vh; transform: rotate(7deg); }
+    .paper-field__paper--8 { left: 28vw; top: 1vh; transform: rotate(-6deg); }
+    .paper-field__paper--9 { left: 41vw; top: -2vh; transform: rotate(10deg); }
+    .paper-field__paper--10 { left: 55vw; top: 2vh; transform: rotate(-9deg); }
+    .paper-field__paper--11 { left: 70vw; top: 5vh; transform: rotate(12deg); }
+    .paper-field__paper--12 { right: 2vw; top: 4vh; transform: rotate(16deg); }
+    .paper-field__paper--13 { right: 13vw; top: 12vh; transform: rotate(-10deg); }
+    .paper-field__paper--14 { right: 1vw; top: 25vh; transform: rotate(-7deg); }
+    .paper-field__paper--15 { right: 17vw; top: 33vh; transform: rotate(13deg); }
+    .paper-field__paper--16 { right: 4vw; top: 48vh; transform: rotate(8deg); }
+    .paper-field__paper--17 { right: 18vw; top: 58vh; transform: rotate(-14deg); }
+    .paper-field__paper--18 { right: 2vw; top: 72vh; transform: rotate(-9deg); }
+    .paper-field__paper--19 { left: 27vw; bottom: 0; transform: rotate(12deg); }
+    .paper-field__paper--20 { left: 40vw; bottom: -2vh; transform: rotate(-7deg); }
+    .paper-field__paper--21 { left: 54vw; bottom: 1vh; transform: rotate(8deg); }
+    .paper-field__paper--22 { left: 68vw; bottom: -1vh; transform: rotate(-12deg); }
+    .paper-field__paper--23 { left: 83vw; bottom: 7vh; transform: rotate(10deg); }
+    .paper-field__paper--24 { left: 10vw; bottom: 2vh; transform: rotate(-13deg); }
+
+    .desk-paper--1 { left: -10%; top: 4%; transform: rotate(-16deg); }
+    .desk-paper--2 { left: -13%; top: 26%; transform: rotate(8deg); }
+    .desk-paper--3 { left: -7%; bottom: 8%; transform: rotate(-10deg); }
+    .desk-paper--4 { left: 10%; bottom: -9%; transform: rotate(12deg); }
+    .desk-paper--5 { right: -12%; top: 6%; transform: rotate(14deg); }
+    .desk-paper--6 { right: -14%; top: 32%; transform: rotate(-9deg); }
+    .desk-paper--7 { right: -8%; bottom: 7%; transform: rotate(11deg); }
+    .desk-paper--8 { right: 10%; bottom: -10%; transform: rotate(-14deg); }
+    .desk-paper--9 { left: 18%; top: -9%; transform: rotate(-8deg); }
+    .desk-paper--10 { right: 17%; top: -10%; transform: rotate(9deg); }
+    .desk-paper--11 { left: 34%; bottom: -12%; transform: rotate(-6deg); }
+    .desk-paper--12 { right: 33%; bottom: -12%; transform: rotate(7deg); }
+
     @media (max-width: 720px) {
       body {
         padding: 8px;
@@ -735,8 +748,6 @@
       }
 
       .field {
-        width: 95%;
-        height: 95%;
         border-width: 5px;
         outline-width: 3px;
       }
@@ -757,12 +768,28 @@
         font-size: 16px;
       }
 
-      .card--right {
-        left: 79%;
+      .card--top {
+        top: 15%;
       }
 
-      .card--left {
-        left: 21%;
+      .card--upper-right {
+        left: 77%;
+        top: 37%;
+      }
+
+      .card--lower-right {
+        left: 68%;
+        top: 76%;
+      }
+
+      .card--lower-left {
+        left: 32%;
+        top: 76%;
+      }
+
+      .card--upper-left {
+        left: 23%;
+        top: 37%;
       }
 
       .rotor {
@@ -797,6 +824,61 @@
         font-size: 16px;
       }
 
+
+      .sector-arrow {
+        width: 48px;
+        height: 18px;
+      }
+
+      .sector-arrow:nth-of-type(6) { left: 67.5% !important; top: 25.5% !important; }
+      .sector-arrow:nth-of-type(7) { left: 78.5% !important; top: 59% !important; }
+      .sector-arrow:nth-of-type(8) { left: 50% !important; top: 80% !important; }
+      .sector-arrow:nth-of-type(9) { left: 21.5% !important; top: 59% !important; }
+      .sector-arrow:nth-of-type(10) { left: 32.5% !important; top: 25.5% !important; }
+
+      .desk-paper {
+        width: 86px;
+        height: 114px;
+        opacity: .9;
+      }
+
+      .desk-paper--1 { left: -4%; top: 1%; }
+      .desk-paper--2 { left: -7%; top: 24%; }
+      .desk-paper--3 { left: 0%; bottom: 6%; }
+      .desk-paper--4 { left: 12%; bottom: -4%; }
+      .desk-paper--5 { right: -5%; top: 2%; }
+      .desk-paper--6 { right: -7%; top: 28%; }
+      .desk-paper--7 { right: -1%; bottom: 6%; }
+      .desk-paper--8 { right: 12%; bottom: -4%; }
+      .desk-paper--9,
+      .desk-paper--10,
+      .desk-paper--11,
+      .desk-paper--12 { display: none; }
+
+
+      .paper-field .desk-paper {
+        width: 78px;
+        height: 104px;
+        opacity: .82;
+      }
+
+      .paper-field__paper--2,
+      .paper-field__paper--6,
+      .paper-field__paper--8,
+      .paper-field__paper--9,
+      .paper-field__paper--10,
+      .paper-field__paper--11,
+      .paper-field__paper--13,
+      .paper-field__paper--15,
+      .paper-field__paper--17,
+      .paper-field__paper--19,
+      .paper-field__paper--20,
+      .paper-field__paper--21,
+      .paper-field__paper--22,
+      .paper-field__paper--23 {
+        display: none;
+      }
+
       .start-btn {
         left: 14px;
         bottom: 14px;
@@ -808,121 +890,83 @@
 </head>
 
 <body>
+  <div class="paper-field" aria-hidden="true">
+    <div class="desk-paper paper-field__paper--1"></div>
+    <div class="desk-paper paper-field__paper--2"></div>
+    <div class="desk-paper paper-field__paper--3"></div>
+    <div class="desk-paper paper-field__paper--4"></div>
+    <div class="desk-paper paper-field__paper--5"></div>
+    <div class="desk-paper paper-field__paper--6"></div>
+    <div class="desk-paper paper-field__paper--7"></div>
+    <div class="desk-paper paper-field__paper--8"></div>
+    <div class="desk-paper paper-field__paper--9"></div>
+    <div class="desk-paper paper-field__paper--10"></div>
+    <div class="desk-paper paper-field__paper--11"></div>
+    <div class="desk-paper paper-field__paper--12"></div>
+    <div class="desk-paper paper-field__paper--13"></div>
+    <div class="desk-paper paper-field__paper--14"></div>
+    <div class="desk-paper paper-field__paper--15"></div>
+    <div class="desk-paper paper-field__paper--16"></div>
+    <div class="desk-paper paper-field__paper--17"></div>
+    <div class="desk-paper paper-field__paper--18"></div>
+    <div class="desk-paper paper-field__paper--19"></div>
+    <div class="desk-paper paper-field__paper--20"></div>
+    <div class="desk-paper paper-field__paper--21"></div>
+    <div class="desk-paper paper-field__paper--22"></div>
+    <div class="desk-paper paper-field__paper--23"></div>
+    <div class="desk-paper paper-field__paper--24"></div>
+  </div>
+
   <main class="stage">
-    <div class="table-papers" aria-hidden="true">
-      <div class="desk-paper" style="--x: 2%; --y: 1%; --w: 112px; --h: 86px; --r: -17deg; --o: .98;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 13%; --y: -1%; --w: 124px; --h: 78px; --r: 8deg; --o: .92;"></div>
-      <div class="desk-paper" style="--x: 27%; --y: 0%; --w: 108px; --h: 82px; --r: -6deg; --o: .96;"></div>
-      <div class="desk-paper" style="--x: 41%; --y: -2%; --w: 132px; --h: 88px; --r: 12deg; --o: .95;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 58%; --y: 0%; --w: 114px; --h: 80px; --r: -10deg; --o: .94;"></div>
-      <div class="desk-paper" style="--x: 74%; --y: -1%; --w: 128px; --h: 84px; --r: 14deg; --o: .96;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 88%; --y: 2%; --w: 110px; --h: 78px; --r: -12deg; --o: .93;"></div>
-      <div class="desk-paper" style="--x: -2%; --y: 14%; --w: 126px; --h: 88px; --r: 11deg; --o: .94;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 2%; --y: 30%; --w: 118px; --h: 80px; --r: -9deg; --o: .96;"></div>
-      <div class="desk-paper" style="--x: -3%; --y: 47%; --w: 132px; --h: 88px; --r: 15deg; --o: .94;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 1%; --y: 63%; --w: 108px; --h: 76px; --r: -16deg; --o: .92;"></div>
-      <div class="desk-paper" style="--x: -1%; --y: 79%; --w: 132px; --h: 86px; --r: 7deg; --o: .96;"></div>
-      <div class="desk-paper" style="--x: 9%; --y: 91%; --w: 118px; --h: 76px; --r: -12deg; --o: .94;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 24%; --y: 91%; --w: 132px; --h: 82px; --r: 9deg; --o: .94;"></div>
-      <div class="desk-paper" style="--x: 39%; --y: 93%; --w: 110px; --h: 80px; --r: -7deg; --o: .92;"></div>
-      <div class="desk-paper" style="--x: 54%; --y: 91%; --w: 126px; --h: 86px; --r: 13deg; --o: .96;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 70%; --y: 92%; --w: 116px; --h: 78px; --r: -15deg; --o: .95;"></div>
-      <div class="desk-paper" style="--x: 84%; --y: 89%; --w: 134px; --h: 86px; --r: 8deg; --o: .96;"></div>
-      <div class="desk-paper" style="--x: 93%; --y: 13%; --w: 124px; --h: 88px; --r: -10deg; --o: .95;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 91%; --y: 29%; --w: 112px; --h: 78px; --r: 16deg; --o: .94;"></div>
-      <div class="desk-paper" style="--x: 94%; --y: 45%; --w: 134px; --h: 88px; --r: -14deg; --o: .93;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 91%; --y: 62%; --w: 118px; --h: 80px; --r: 10deg; --o: .96;"></div>
-      <div class="desk-paper" style="--x: 94%; --y: 78%; --w: 128px; --h: 86px; --r: -8deg; --o: .95;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 10%; --y: 7%; --w: 96px; --h: 68px; --r: 24deg; --o: .88;"></div>
-      <div class="desk-paper" style="--x: 22%; --y: 6%; --w: 92px; --h: 64px; --r: -23deg; --o: .87;"></div>
-      <div class="desk-paper" style="--x: 68%; --y: 7%; --w: 94px; --h: 66px; --r: 22deg; --o: .89;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 81%; --y: 8%; --w: 90px; --h: 64px; --r: -24deg; --o: .88;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 8%; --y: 83%; --w: 96px; --h: 66px; --r: 20deg; --o: .88;"></div>
-      <div class="desk-paper" style="--x: 20%; --y: 86%; --w: 94px; --h: 64px; --r: -18deg; --o: .88;"></div>
-      <div class="desk-paper" style="--x: 67%; --y: 85%; --w: 96px; --h: 68px; --r: 18deg; --o: .87;"></div>
-      <div class="desk-paper" style="--x: 80%; --y: 84%; --w: 92px; --h: 64px; --r: -22deg; --o: .88;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 7%; --y: 22%; --w: 82px; --h: 58px; --r: 33deg; --o: .82;"></div>
-      <div class="desk-paper" style="--x: 7%; --y: 58%; --w: 86px; --h: 60px; --r: -30deg; --o: .84;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 85%; --y: 22%; --w: 84px; --h: 58px; --r: -33deg; --o: .84;"></div>
-      <div class="desk-paper" style="--x: 86%; --y: 58%; --w: 86px; --h: 60px; --r: 31deg; --o: .84;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 35%; --y: 96%; --w: 92px; --h: 60px; --r: 21deg; --o: .86;"></div>
-      <div class="desk-paper" style="--x: 51%; --y: 96%; --w: 94px; --h: 62px; --r: -19deg; --o: .86;"></div>
 
-      <div class="desk-paper desk-paper--fold" style="--x: 3%; --y: 6%; --w: 154px; --h: 104px; --r: 18deg; --o: .94;"></div>
-      <div class="desk-paper desk-paper--clip" style="--x: 14%; --y: 9%; --w: 138px; --h: 94px; --r: -21deg; --o: .91;"></div>
-      <div class="desk-paper" style="--x: 26%; --y: 5%; --w: 146px; --h: 96px; --r: 15deg; --o: .90;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 36%; --y: 7%; --w: 120px; --h: 88px; --r: -18deg; --o: .88;"></div>
-      <div class="desk-paper desk-paper--fold" style="--x: 50%; --y: 5%; --w: 150px; --h: 98px; --r: 20deg; --o: .90;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 62%; --y: 8%; --w: 142px; --h: 84px; --r: -16deg; --o: .89;"></div>
-      <div class="desk-paper desk-paper--clip" style="--x: 74%; --y: 6%; --w: 150px; --h: 100px; --r: 19deg; --o: .91;"></div>
-      <div class="desk-paper" style="--x: 86%; --y: 8%; --w: 158px; --h: 104px; --r: -20deg; --o: .93;"></div>
-
-      <div class="desk-paper desk-paper--note" style="--x: 0%; --y: 22%; --w: 152px; --h: 100px; --r: -13deg; --o: .93;"></div>
-      <div class="desk-paper desk-paper--fold" style="--x: 10%; --y: 24%; --w: 132px; --h: 96px; --r: 25deg; --o: .88;"></div>
-      <div class="desk-paper" style="--x: 88%; --y: 23%; --w: 150px; --h: 102px; --r: 14deg; --o: .92;"></div>
-      <div class="desk-paper desk-paper--clip" style="--x: 97%; --y: 24%; --w: 142px; --h: 98px; --r: -18deg; --o: .90;"></div>
-
-      <div class="desk-paper desk-paper--clip" style="--x: -2%; --y: 40%; --w: 160px; --h: 106px; --r: 19deg; --o: .94;"></div>
-      <div class="desk-paper" style="--x: 8%; --y: 43%; --w: 140px; --h: 96px; --r: -24deg; --o: .88;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 91%; --y: 41%; --w: 144px; --h: 100px; --r: 22deg; --o: .91;"></div>
-      <div class="desk-paper desk-paper--fold" style="--x: 101%; --y: 42%; --w: 156px; --h: 104px; --r: -15deg; --o: .93;"></div>
-
-      <div class="desk-paper desk-paper--fold" style="--x: 1%; --y: 59%; --w: 148px; --h: 102px; --r: -18deg; --o: .92;"></div>
-      <div class="desk-paper desk-paper--thin" style="--x: 12%; --y: 62%; --w: 128px; --h: 88px; --r: 19deg; --o: .86;"></div>
-      <div class="desk-paper" style="--x: 87%; --y: 60%; --w: 152px; --h: 102px; --r: -20deg; --o: .91;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 98%; --y: 61%; --w: 140px; --h: 98px; --r: 17deg; --o: .90;"></div>
-
-      <div class="desk-paper" style="--x: 2%; --y: 76%; --w: 158px; --h: 104px; --r: 14deg; --o: .94;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 15%; --y: 78%; --w: 136px; --h: 94px; --r: -22deg; --o: .89;"></div>
-      <div class="desk-paper desk-paper--clip" style="--x: 84%; --y: 76%; --w: 154px; --h: 104px; --r: -13deg; --o: .92;"></div>
-      <div class="desk-paper desk-paper--fold" style="--x: 96%; --y: 77%; --w: 150px; --h: 102px; --r: 21deg; --o: .91;"></div>
-
-      <div class="desk-paper desk-paper--fold" style="--x: 6%; --y: 91%; --w: 152px; --h: 96px; --r: -17deg; --o: .92;"></div>
-      <div class="desk-paper" style="--x: 20%; --y: 94%; --w: 140px; --h: 92px; --r: 13deg; --o: .88;"></div>
-      <div class="desk-paper desk-paper--clip" style="--x: 33%; --y: 93%; --w: 142px; --h: 94px; --r: -14deg; --o: .89;"></div>
-      <div class="desk-paper desk-paper--note" style="--x: 47%; --y: 94%; --w: 138px; --h: 92px; --r: 16deg; --o: .88;"></div>
-      <div class="desk-paper" style="--x: 61%; --y: 93%; --w: 144px; --h: 96px; --r: -18deg; --o: .89;"></div>
-      <div class="desk-paper desk-paper--fold" style="--x: 75%; --y: 92%; --w: 154px; --h: 98px; --r: 15deg; --o: .92;"></div>
-      <div class="desk-paper desk-paper--clip" style="--x: 89%; --y: 91%; --w: 158px; --h: 102px; --r: -16deg; --o: .93;"></div>
-    </div>
-
+    <div class="desk-paper desk-paper--1" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--2" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--3" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--4" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--5" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--6" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--7" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--8" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--9" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--10" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--11" aria-hidden="true"></div>
+    <div class="desk-paper desk-paper--12" aria-hidden="true"></div>
     <section class="field" aria-label="Черное круглое поле с карточками вопросов">
-      <div class="sector-line" style="transform: rotate(0deg)"></div>
-      <div class="sector-line" style="transform: rotate(30deg)"></div>
-      <div class="sector-line" style="transform: rotate(60deg)"></div>
+      <div class="sector-line" style="transform: rotate(18deg)"></div>
       <div class="sector-line" style="transform: rotate(90deg)"></div>
-      <div class="sector-line" style="transform: rotate(120deg)"></div>
-      <div class="sector-line" style="transform: rotate(150deg)"></div>
-      <div class="sector-line" style="transform: rotate(180deg)"></div>
-      <div class="sector-line" style="transform: rotate(210deg)"></div>
-      <div class="sector-line" style="transform: rotate(240deg)"></div>
-      <div class="sector-line" style="transform: rotate(270deg)"></div>
-      <div class="sector-line" style="transform: rotate(300deg)"></div>
-      <div class="sector-line" style="transform: rotate(330deg)"></div>
+      <div class="sector-line" style="transform: rotate(162deg)"></div>
+      <div class="sector-line" style="transform: rotate(234deg)"></div>
+      <div class="sector-line" style="transform: rotate(306deg)"></div>
 
-      <div class="sector-arrow" style="left: 63.7%; top: 36.3%; transform: translate(-50%, -50%) rotate(45deg);"><span></span></div>
-      <div class="sector-arrow" style="left: 63.7%; top: 63.7%; transform: translate(-50%, -50%) rotate(135deg);"><span></span></div>
-      <div class="sector-arrow" style="left: 36.3%; top: 63.7%; transform: translate(-50%, -50%) rotate(225deg);"><span></span></div>
-      <div class="sector-arrow" style="left: 36.3%; top: 36.3%; transform: translate(-50%, -50%) rotate(315deg);"><span></span></div>
+      <div class="sector-arrow" style="left: 68.2%; top: 24.9%; transform: translate(-50%, -50%) rotate(36deg);"><span></span></div>
+      <div class="sector-arrow" style="left: 79.5%; top: 59.6%; transform: translate(-50%, -50%) rotate(108deg);"><span></span></div>
+      <div class="sector-arrow" style="left: 50%; top: 81%; transform: translate(-50%, -50%) rotate(180deg);"><span></span></div>
+      <div class="sector-arrow" style="left: 20.5%; top: 59.6%; transform: translate(-50%, -50%) rotate(252deg);"><span></span></div>
+      <div class="sector-arrow" style="left: 31.8%; top: 24.9%; transform: translate(-50%, -50%) rotate(324deg);"><span></span></div>
 
       <article class="card card--top" data-card="0">
         <div class="card__label">карточка вопроса</div>
         <div class="card__name">Елена<br>Березина</div>
       </article>
 
-      <article class="card card--right" data-card="1">
+      <article class="card card--upper-right" data-card="1">
         <div class="card__label">карточка вопроса</div>
         <div class="card__name">Елена<br>Мулланурова</div>
       </article>
 
-      <article class="card card--bottom" data-card="2">
+      <article class="card card--lower-right" data-card="2">
         <div class="card__label">карточка вопроса</div>
         <div class="card__name">Мария<br>Зелеранская</div>
       </article>
 
-      <article class="card card--left" data-card="3">
+      <article class="card card--lower-left" data-card="3">
         <div class="card__label">карточка вопроса</div>
         <div class="card__name">Сергей<br>Косенчук</div>
+      </article>
+
+      <article class="card card--upper-left" data-card="4">
+        <div class="card__label">карточка вопроса</div>
+        <div class="card__name">Виктория<br>Карпова</div>
       </article>
 
       <div class="rotor" id="rotor" aria-hidden="true">
@@ -1007,28 +1051,40 @@
           "Новые форматы контента для молодой аудитории (18–35 лет)?",
           "Карьерный рост в медиа: пути для молодых журналистов?"
         ]
+      },
+      {
+        name: "Виктория Карпова",
+        role: "директор образовательного проекта «Управление стратегическими коммуникациями» Президентской Академии, руководитель образовательных программ «Академии стратегических коммуникаций»",
+        theme: "Стратегические коммуникации:",
+        questions: [
+          "Можно ли говорить о стратегических коммуникациях в среде, где все живет в режиме «здесь и сейчас»?",
+          "Если говорить о цивилизационном коде, то что, на ваш взгляд, в первую очередь его сохраняет / передает в медиа?",
+          "Социальная архитектура в медиа: кто сегодня проектирует смыслы, связи и поведение аудитории?"
+        ]
       }
     ];
 
-    const targetAngles = [270, 0, 90, 180];
+    const targetAngles = [270, 342, 54, 126, 198];
 
     let rotation = 0;
     let isSpinning = false;
     let roundStarted = false;
     let roundFinished = false;
-    let availableCards = [];
-    let lastSelectedIndex = null;
-
-    const glueWords = [
-      "а", "без", "в", "во", "да", "для", "до", "за", "и", "из", "или", "к", "ко", "либо",
-      "между", "на", "над", "но", "о", "об", "от", "по", "под", "при", "про", "с", "со",
-      "у", "через", "что", "чтобы"
-    ];
-
-    const glueRegex = new RegExp(`(^|[\\s\\u00A0(«„“"—-])(${glueWords.join("|")})\\s+`, "giu");
+    let cardQueue = [];
 
     function normalize(angle) {
       return ((angle % 360) + 360) % 360;
+    }
+
+    function shuffle(list) {
+      const result = [...list];
+
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+
+      return result;
     }
 
     function startRound() {
@@ -1036,64 +1092,20 @@
 
       hideQuestion();
       cards.forEach((card) => card.classList.remove("is-active"));
-      availableCards = [0, 1, 2, 3];
-      lastSelectedIndex = null;
+      cardQueue = shuffle(speakers.map((_, index) => index));
       roundStarted = true;
       startBtn.disabled = true;
       toy.disabled = false;
       status.textContent = "Раунд запущен";
     }
 
-    function isNeighbourOnCircle(firstIndex, secondIndex) {
-      const difference = Math.abs(firstIndex - secondIndex);
-      return difference === 1 || difference === 3;
-    }
-
     function pickCard() {
-      let pool = [...availableCards];
-
-      if (lastSelectedIndex !== null && availableCards.length > 1) {
-        const nonNeighbourCards = availableCards.filter((cardIndex) => !isNeighbourOnCircle(lastSelectedIndex, cardIndex));
-
-        if (nonNeighbourCards.length > 0) {
-          pool = nonNeighbourCards;
-        }
-      }
-
-      const selectedIndex = pool[Math.floor(Math.random() * pool.length)];
-      availableCards = availableCards.filter((cardIndex) => cardIndex !== selectedIndex);
-      lastSelectedIndex = selectedIndex;
-
-      return selectedIndex;
-    }
-
-    function keepPrepositionsWithNextWord(text) {
-      let result = String(text);
-
-      for (let i = 0; i < 3; i++) {
-        result = result.replace(glueRegex, `$1$2\u00A0`);
-      }
-
-      return result;
-    }
-
-    function escapeHtml(text) {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    function formatQuestionText(text) {
-      return keepPrepositionsWithNextWord(escapeHtml(text))
-        .replace(/\s*\((18[–-]35 лет)\)([?!.,:]*)/g, `<br><span class="question-pop__age">($1)$2</span>`);
+      return cardQueue.shift();
     }
 
     function makeQuestionList(questions) {
       return questions
-        .map((question) => `<li>${formatQuestionText(question)}</li>`)
+        .map((question) => `<li>${question}</li>`)
         .join("");
     }
 
@@ -1101,9 +1113,9 @@
       const speaker = speakers[index];
 
       popName.textContent = speaker.name;
-      popRole.textContent = keepPrepositionsWithNextWord(speaker.role);
+      popRole.textContent = speaker.role;
       popQuestion.innerHTML = `
-        <p class="question-pop__theme">${formatQuestionText(speaker.theme)}</p>
+        <p class="question-pop__theme">${speaker.theme}</p>
         <ol class="question-pop__list">${makeQuestionList(speaker.questions)}</ol>
       `;
 
@@ -1117,7 +1129,7 @@
     }
 
     function finishRoundIfNeeded() {
-      if (availableCards.length > 0) {
+      if (cardQueue.length > 0) {
         toy.disabled = false;
         return;
       }
@@ -1125,11 +1137,11 @@
       roundStarted = false;
       roundFinished = true;
       toy.disabled = true;
-      status.textContent = "Все 4 карточки уже выпали";
+      status.textContent = "Все 5 карточек уже выпали";
     }
 
     function spin() {
-      if (!roundStarted || roundFinished || isSpinning || availableCards.length === 0) return;
+      if (!roundStarted || roundFinished || isSpinning || cardQueue.length === 0) return;
 
       hideQuestion();
 
